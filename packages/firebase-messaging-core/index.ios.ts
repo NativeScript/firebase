@@ -1,4 +1,4 @@
-import { Application, ApplicationSettings, Device } from '@nativescript/core';
+import { Application, ApplicationSettings, Device, Utils } from '@nativescript/core';
 import { IMessagingCore, Permissions } from '.';
 import { AuthorizationStatus } from './common';
 
@@ -189,7 +189,8 @@ export class MessagingCore implements IMessagingCore {
 						status = AuthorizationStatus.NOT_DETERMINED;
 						break;
 				}
-				resolve(status);
+				// The completion handler runs on a background queue, callers update views with the result.
+				Utils.dispatchToMainThread(() => resolve(status));
 			});
 		} else {
 			resolve(AuthorizationStatus.AUTHORIZED);
@@ -316,8 +317,7 @@ export class MessagingCore implements IMessagingCore {
 					if (error) {
 						const err: any = new Error(error?.localizedDescription);
 						err.native = error;
-						reject(err);
-						reject(err);
+						Utils.dispatchToMainThread(() => reject(err));
 					} else {
 						this._hasPermission(resolve, reject);
 					}
