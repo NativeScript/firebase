@@ -20,7 +20,7 @@
 ## Requirements
 
 The 6.x suite tracks Firebase iOS `12.19.x` and the Firebase Android BOM `34.19.0`, which require an
-iOS deployment target of **15.0**, an Android `minSdkVersion` of **23** and a `compileSdkVersion`
+iOS deployment target of **15.0** (**17.0** for `@nativescript/firebase-ui`), an Android `minSdkVersion` of **23** and a `compileSdkVersion`
 of **35**.
 
 iOS dependencies are pulled with **Swift Package Manager** rather than CocoaPods, which needs

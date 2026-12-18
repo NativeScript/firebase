@@ -3,6 +3,7 @@
 ## Contents
 * [Intro](#intro)
 * [Set up your app for Firebase](#set-up-your-app-for-firebase)
+* [iOS deployment target](#ios-deployment-target)
 * [iOS auth providers](#ios-auth-providers)
 * [Add the FirebaseUI for Auth SDK to your app](#add-the-firebaseui-for-auth-sdk-to-your-app)
 * [Enable sign-in methods in the Firebase console](#enable-sign-in-methods-in-the-firebase-console)
@@ -41,6 +42,18 @@
 ## Intro
 
 With this plugin, you can use the [FirebaseUI for Auth](https://github.com/firebase/FirebaseUI-Android/blob/master/auth/README.md#firebaseui-for-auth) library in your NativeScript app. FirebaseUI for Auth is a library that provides a drop-in auth solution that handles the UI flows for signing up and signing in users with email and password, phone number, Google, Facebook, Twitter, and more.
+
+## iOS deployment target
+
+On iOS this plugin requires a deployment target of **17.0**, the minimum set by FirebaseUI-iOS 15.x. The
+rest of the 6.x suite supports 15.0. Set it in `App_Resources/iOS/build.xcconfig`:
+
+```
+IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+```
+
+With a lower target the app still builds, but the linker warns that FirebaseUI was built for a newer iOS
+version, and running on iOS 15 or 16 is not supported.
 
 ## iOS auth providers
 

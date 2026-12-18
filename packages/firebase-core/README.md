@@ -26,7 +26,7 @@ Use this plugin with any of the following plugins:
 | | Minimum |
 | --- | --- |
 | NativeScript CLI | **8.9.0** (9.0.3 to override a plugin's package) |
-| iOS deployment target | 15.0 |
+| iOS deployment target | 15.0 (17.0 with [@nativescript/firebase-ui](../firebase-ui/README.md)) |
 | Android `minSdkVersion` | 23 |
 | Android `compileSdkVersion` | 35 |
 
