@@ -26,7 +26,7 @@
 		"@nativescript/google-signin": "^3.0.0"
 	},
 	"devDependencies": {
-		"@nativescript/android": "~8.8.0",
-		"@nativescript/ios": "~8.8.0"
+		"@nativescript/android": "next",
+		"@nativescript/ios": "next"
 	}
 }

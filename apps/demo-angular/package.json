@@ -22,7 +22,7 @@
 		"@nativescript/firebase-ui": "file:../../dist/packages/firebase-ui"
 	},
 	"devDependencies": {
-		"@nativescript/android": "~8.8.0",
-		"@nativescript/ios": "~8.8.0"
+		"@nativescript/android": "next",
+		"@nativescript/ios": "next"
 	}
 }
