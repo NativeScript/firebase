@@ -54,6 +54,12 @@
 				"parallel": false
 			}
 		},
+		"test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "node --test packages/firebase-messaging/index.ios.spec.cjs"
+			}
+		},
 		"lint": {
 			"executor": "@nx/eslint:lint"
 		}

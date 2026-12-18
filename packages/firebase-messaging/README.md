@@ -285,6 +285,10 @@ async function saveTokenToDatabase(token) {
     firebase().messaging()
       .getToken()
       .then(token => {
+        if (!token) {
+          // On Apple platforms, wait for onToken while APNS registration completes.
+          return;
+        }
         return saveTokenToDatabase(token);
       });
 
@@ -698,14 +702,22 @@ A property that returns a boolean value indicating whether the app is registered
 #### getToken()
 ```ts
 import { firebase } from '@nativescript/firebase-core';
-firebase().messaging().getToken()
-	.then((token: string) => {
+firebase()
+	.messaging()
+	.getToken()
+	.then((token: string | null) => {
+		if (!token) {
+			// On Apple platforms, APNS registration may still be in progress.
+			// onToken will be called when the FCM token becomes available.
+			return;
+		}
 		console.log('Token: ', token);
-	}).catch((error: Error) => {
+	})
+	.catch((error: Error) => {
 		console.log('Error: ', error);
 	});
 ```
-Gets the user's device token. For more information, see [getToken()](https://firebase.google.com/docs/reference/kotlin/com/google/firebase/messaging/FirebaseMessaging#getToken())
+Gets the user's device token. On Apple platforms, this returns `null` while APNS registration is still in progress because Firebase cannot create an FCM token until an APNS token is available. Use [onToken](#ontoken) to receive the token when registration completes. For more information, see [getToken()](<https://firebase.google.com/docs/reference/kotlin/com/google/firebase/messaging/FirebaseMessaging#getToken()>).
 
 ---
 #### getAPNSToken()
