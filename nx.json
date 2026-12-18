@@ -27,6 +27,12 @@
 		"@nx/eslint:lint": {
 			"inputs": ["default", "{workspaceRoot}/.eslintrc.json"],
 			"cache": true
+		},
+		"nx-release-publish": {
+			"dependsOn": ["build.all"],
+			"options": {
+				"packageRoot": "{workspaceRoot}/dist/packages/{projectName}"
+			}
 		}
 	},
 	"useDaemonProcess": false,
@@ -37,9 +43,15 @@
 		"releaseTagPattern": "{version}-{projectName}",
 		"projects": ["packages/*"],
 		"projectsRelationship": "independent",
+		"version": {
+			"generatorOptions": {
+				"updateDependents": "never"
+			}
+		},
 		"changelog": {
 			"workspaceChangelog": false,
 			"projectChangelogs": {
+				"renderer": "{workspaceRoot}/tools/scripts/changelog-renderer.ts",
 				"renderOptions": {
 					"authors": true,
 					"commitReferences": true,
