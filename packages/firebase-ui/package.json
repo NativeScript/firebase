@@ -1,6 +1,6 @@
 {
 	"name": "@nativescript/firebase-ui",
-	"version": "5.1.0",
+	"version": "6.0.0-rc.0",
 	"description": "NativeScript Firebase - UI",
 	"main": "index",
 	"typings": "index.d.ts",

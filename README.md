@@ -1,3 +1,4 @@
+- [@nativescript/firebase-ai](packages/firebase-ai/README.md)
 - [@nativescript/firebase-analytics](packages/firebase-analytics/README.md)
 - [@nativescript/firebase-app-check](packages/firebase-app-check/README.md)
 - [@nativescript/firebase-app-check-debug](packages/firebase-app-check-debug/README.md)
@@ -5,7 +6,6 @@
 - [@nativescript/firebase-core](packages/firebase-core/README.md)
 - [@nativescript/firebase-crashlytics](packages/firebase-crashlytics/README.md)
 - [@nativescript/firebase-database](packages/firebase-database/README.md)
-- [@nativescript/firebase-dynamic-links](packages/firebase-dynamic-links/README.md)
 - [@nativescript/firebase-firestore](packages/firebase-firestore/README.md)
 - [@nativescript/firebase-functions](packages/firebase-functions/README.md)
 - [@nativescript/firebase-in-app-messaging](packages/firebase-in-app-messaging/README.md)
@@ -16,6 +16,18 @@
 - [@nativescript/firebase-remote-config](packages/firebase-remote-config/README.md)
 - [@nativescript/firebase-storage](packages/firebase-storage/README.md)
 - [@nativescript/firebase-ui](packages/firebase-ui/README.md)
+
+## Requirements
+
+The 6.x suite tracks Firebase iOS `12.19.x` and the Firebase Android BOM `34.19.0`, which require an
+iOS deployment target of **15.0** (**17.0** for `@nativescript/firebase-ui`), an Android `minSdkVersion` of **23** and a `compileSdkVersion`
+of **35**.
+
+iOS dependencies are pulled with **Swift Package Manager** rather than CocoaPods, which needs
+**NativeScript CLI 8.9.0 or newer** (9.0.3 if you want to override a plugin's package from your own
+config). See
+[@nativescript/firebase-core](packages/firebase-core/README.md#requirements) for the details and
+where to set each value.
 
 # How to use?
 
@@ -59,12 +71,26 @@ Note: *good to always clean the demo you plan to run after focusing. (You can cl
 
 ## How to publish packages?
 
-```
-npm run publish-packages
-```
+Releases run through the [Release Workflow](.github/workflows/secure_nx_release.yml) GitHub Action. It versions with `nx release` and publishes to npm through OIDC trusted publishing (provenance attached, no npm token in the repo).
 
-- You will be prompted for the package names to publish. Leaving blank and hitting enter will publish them all.
-- You will then be prompted for the version to use. Leaving blank will auto bump the patch version (it also handles prerelease types like alpha, beta, rc, etc. - It even auto tags the corresponding prelease type on npm).
-- You will then be given a brief sanity check 🧠😊
+### Manual release (Actions → Release Workflow → Run workflow)
+
+- `release-type` + `preid`: `patch` / `minor` / `major` publish to `latest`; `prerelease` bumps e.g. `6.0.0` → `6.0.1-next.0` and publishes to the `preid` dist-tag.
+- `release-group`: Nx project pattern to scope the release, e.g. `firebase-core`. Empty releases every package under `packages/`.
+- `first-release`: turn on when the release includes a package that has no `{version}-{projectName}` tag yet.
+- `dry-run`: prints every change and publishes nothing.
+
+Each run commits the bumped `package.json` and per-package `CHANGELOG.md`, tags `{version}-{projectName}` (e.g. `6.1.0-firebase-core`), builds with `build.all`, and publishes from `dist/packages/*`.
+
+### Tag release
+
+Pushing a tag shaped `{version}-{projectName}` publishes that single package at the version already in its `package.json`. A prerelease version goes to the `next` dist-tag, anything else to `latest`. Push at most three tags at a time: GitHub does not trigger workflows when more are pushed at once.
+
+### One-time repository setup
+
+- npm: on each `@nativescript/firebase-*` package, add a trusted publisher for GitHub Actions with organization `NativeScript`, repository `firebase`, workflow `secure_nx_release.yml` and environment `npm-publish`. npm only offers trusted publishing on packages that already exist, so a brand-new package must be published once with a token first.
+- Optional token fallback: set the repository variable `USE_NPM_TOKEN` to `true` and the secret `NPM_PUBLISH_TOKEN` to publish with a granular npm token instead of OIDC.
+
+The interactive `npm run publish-packages` generator still works for local, token-based publishing, but it produces no provenance, changelogs or tags.
 
 <h3 align="center">Made with ❤️</h3>
