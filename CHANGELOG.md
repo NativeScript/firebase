@@ -1,3 +1,26 @@
+# [5.1.0](https://github.com/NativeScript/firebase/compare/5.0.2...5.1.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* **android:** support Android Gradle Plugin 9 and Gradle 9 ([#299](https://github.com/NativeScript/firebase/issues/299)) ([d1a50d1](https://github.com/NativeScript/firebase/commit/d1a50d110497b84f44d936649aa0835f751149b7))
+* **database:** serialize values passed to `onDisconnect().update()` on Android ([#293](https://github.com/NativeScript/firebase/issues/293)) ([3c288f0](https://github.com/NativeScript/firebase/commit/3c288f0cdabdc9b4ffd9b56971de592003014cc3))
+* **messaging:** resolve `getToken()` with null on iOS until APNS registers ([#300](https://github.com/NativeScript/firebase/issues/300)) ([091700a](https://github.com/NativeScript/firebase/commit/091700a8ad481f86ec6c7b747c822f947ffec9ef))
+* **messaging:** settle iOS permission requests on the main thread ([#296](https://github.com/NativeScript/firebase/issues/296)) ([00577e1](https://github.com/NativeScript/firebase/commit/00577e11996ecfe0450810473724dee985c1243c))
+
+
+### Features
+
+* **app-check:** expose `getLimitedUseToken` ([#290](https://github.com/NativeScript/firebase/issues/290)) ([a8eca72](https://github.com/NativeScript/firebase/commit/a8eca72788d121ff79b65a497e52ebe745154b3f))
+
+
+### Upgrade Notes
+
+* **messaging:** on iOS, `getToken()` now resolves to `null` while APNS registration is in progress, where it previously rejected with `No APNS token specified before fetching FCM Token`. Check for `null` and use `onToken` to receive the token.
+* **crashlytics:** on Android, `@nativescript/firebase-crashlytics` now requires `@nativescript/android` 8.8 or newer.
+
+
+
 # [5.0.0](https://github.com/NativeScript/firebase/compare/3.3.2...5.0.0) (2025-05-13)
 
 
