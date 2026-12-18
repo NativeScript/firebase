@@ -60,7 +60,7 @@ export class OnDisconnect implements IOnDisconnect {
 						onComplete?.(null);
 						resolve();
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -78,7 +78,7 @@ export class OnDisconnect implements IOnDisconnect {
 						onComplete?.(null);
 						resolve();
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -97,7 +97,7 @@ export class OnDisconnect implements IOnDisconnect {
 						onComplete?.(null);
 						resolve();
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -117,7 +117,7 @@ export class OnDisconnect implements IOnDisconnect {
 						onComplete?.(null);
 						resolve();
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -126,7 +126,7 @@ export class OnDisconnect implements IOnDisconnect {
 			NSOnDisconnect().update(
 				this.native,
 				// should auto marshall ?
-				values as any,
+				serializeItems(values, true),
 				new org.nativescript.firebase.database.FirebaseDatabase.Callback<java.lang.Void>({
 					onError(error) {
 						const err = FirebaseError.fromNative(error);
@@ -137,7 +137,7 @@ export class OnDisconnect implements IOnDisconnect {
 						onComplete?.(null);
 						resolve();
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -216,7 +216,7 @@ export class Query implements IQuery {
 						const err = FirebaseError.fromNative(param0);
 						cancelCallbackOrContext?.(err);
 					},
-				})
+				}),
 			);
 		} else {
 			handle = this.native.addChildEventListener(
@@ -245,7 +245,7 @@ export class Query implements IQuery {
 						const err = FirebaseError.fromNative(param0);
 						cancelCallbackOrContext?.(err);
 					},
-				})
+				}),
 			);
 		}
 
@@ -273,7 +273,7 @@ export class Query implements IQuery {
 							failureCallbackContext?.(err);
 							reject(err);
 						},
-					})
+					}),
 				);
 			} else {
 				const native = this.native;
@@ -317,7 +317,7 @@ export class Query implements IQuery {
 							native.removeEventListener(callback);
 							reject(err);
 						},
-					})
+					}),
 				);
 			}
 		});
@@ -442,7 +442,7 @@ export class Reference extends Query implements IReference {
 						onComplete?.(err);
 						reject(err);
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -461,7 +461,7 @@ export class Reference extends Query implements IReference {
 						onComplete?.(err);
 						reject(err);
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -480,7 +480,7 @@ export class Reference extends Query implements IReference {
 						onComplete?.(err);
 						reject(err);
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -500,7 +500,7 @@ export class Reference extends Query implements IReference {
 						onComplete?.(err);
 						reject(err);
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -529,7 +529,7 @@ export class Reference extends Query implements IReference {
 							});
 						}
 					},
-				})
+				}),
 			);
 		});
 	}
@@ -548,7 +548,7 @@ export class Reference extends Query implements IReference {
 						onComplete?.(err);
 						reject(err);
 					},
-				})
+				}),
 			);
 		});
 	}

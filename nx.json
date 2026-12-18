@@ -43,20 +43,20 @@
 		"releaseTagPattern": "{version}-{projectName}",
 		"projects": ["packages/*"],
 		"projectsRelationship": "independent",
+		"version": {
+			"generatorOptions": {
+				"updateDependents": "never"
+			}
+		},
 		"changelog": {
 			"workspaceChangelog": false,
-			"automaticFromRef": true,
 			"projectChangelogs": {
+				"renderer": "{workspaceRoot}/tools/scripts/changelog-renderer.ts",
 				"renderOptions": {
 					"authors": true,
 					"commitReferences": true,
 					"versionTitleDate": true
 				}
-			}
-		},
-		"version": {
-			"generatorOptions": {
-				"updateDependents": "never"
 			}
 		}
 	},

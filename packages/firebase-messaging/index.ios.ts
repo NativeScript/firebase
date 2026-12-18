@@ -46,10 +46,17 @@ export class Messaging implements IMessaging {
 		NSCFirebaseMessagingCore.showNotificationsWhenInForeground = value;
 	}
 
-	getToken(): Promise<string> {
+	getToken(): Promise<string | null> {
 		return new Promise((resolve, reject) => {
 			if (!TNSFirebaseCore.isSimulator() && !UIApplication.sharedApplication.registeredForRemoteNotifications) {
 				reject(new Error('You must be registered for remote messages before calling getToken, see messaging().registerDeviceForRemoteMessages()'));
+				return;
+			}
+			// Firebase cannot create an Apple-platform FCM token until APNS has
+			// delivered its token. Registration resolves immediately on simulators,
+			// and the APNS callback may also lag registration on physical devices.
+			if (!this.native?.APNSToken) {
+				resolve(null);
 				return;
 			}
 			this.native?.tokenWithCompletion((token, error) => {

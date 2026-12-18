@@ -84,7 +84,7 @@ export interface IMessaging {
 }
 
 export declare class Messaging implements IMessaging {
-	getToken(): Promise<string>;
+	getToken(): Promise<string | null>;
 
 	getAPNSToken(): string | null;
 
