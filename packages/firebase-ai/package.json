@@ -1,6 +1,6 @@
 {
 	"name": "@nativescript/firebase-ai",
-	"version": "6.0.0",
+	"version": "6.0.0-dev.0",
 	"description": "NativeScript Firebase - AI Logic (Gemini)",
 	"main": "index",
 	"typings": "index.d.ts",
