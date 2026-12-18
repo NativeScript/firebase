@@ -2,15 +2,18 @@ import { Observable, EventData, Page, fromObject, Application } from '@nativescr
 import { DemoSharedFirebaseAuth } from '@demo/shared';
 import { firebase, Firebase } from '@nativescript/firebase-core';
 import '@nativescript/firebase-auth';
-import { Auth, User, OAuthProvider, PhoneAuthProvider, GoogleAuthProvider } from '@nativescript/firebase-auth';
-import { GoogleSignin } from '@nativescript/google-signin';
+import { Auth, User, OAuthProvider, PhoneAuthProvider } from '@nativescript/firebase-auth';
+// Google sign-in is disabled until @nativescript/google-signin 3.x is published: 2.x pulls
+// GoogleSignIn from CocoaPods, which would duplicate the Swift package that firebase-ui links.
+// import { GoogleAuthProvider } from '@nativescript/firebase-auth';
+// import { GoogleSignin } from '@nativescript/google-signin';
 
 export function navigatingTo(args: EventData) {
 	const page = <Page>args.object;
 	page.bindingContext = new DemoModel();
 }
 
-let didInit = false;
+// let didInit = false;
 export class DemoModel extends DemoSharedFirebaseAuth {
 	email: string;
 	password: string;
@@ -67,27 +70,27 @@ export class DemoModel extends DemoSharedFirebaseAuth {
 			});
 	}
 
-	async linkGoogle() {
-		try {
-			if (!this.user) {
-				return;
-			}
-			if (!didInit) {
-				await GoogleSignin.configure();
-				didInit = true;
-			}
-			const isAvailable = await GoogleSignin.playServicesAvailable();
-			if (!isAvailable) {
-				return;
-			}
-			const user = await GoogleSignin.signIn();
-			const cred = GoogleAuthProvider.credential(user.idToken, user.accessToken);
-			const linked = await this.user.linkWithCredential(cred);
-			console.log(linked);
-		} catch (e) {
-			console.log('linkGoogle', e.native);
-		}
-	}
+	// async linkGoogle() {
+	// 	try {
+	// 		if (!this.user) {
+	// 			return;
+	// 		}
+	// 		if (!didInit) {
+	// 			await GoogleSignin.configure();
+	// 			didInit = true;
+	// 		}
+	// 		const isAvailable = await GoogleSignin.playServicesAvailable();
+	// 		if (!isAvailable) {
+	// 			return;
+	// 		}
+	// 		const user = await GoogleSignin.signIn();
+	// 		const cred = GoogleAuthProvider.credential(user.idToken, user.accessToken);
+	// 		const linked = await this.user.linkWithCredential(cred);
+	// 		console.log(linked);
+	// 	} catch (e) {
+	// 		console.log('linkGoogle', e.native);
+	// 	}
+	// }
 
 	async linkPhone() {
 		if (!firebase().auth().currentUser) {

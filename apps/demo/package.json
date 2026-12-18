@@ -22,8 +22,7 @@
 		"@nativescript/firebase-performance": "file:../../packages/firebase-performance",
 		"@nativescript/firebase-remote-config": "file:../../packages/firebase-remote-config",
 		"@nativescript/firebase-storage": "file:../../packages/firebase-storage",
-		"@nativescript/firebase-ui": "file:../../dist/packages/firebase-ui",
-		"@nativescript/google-signin": "^3.0.0"
+		"@nativescript/firebase-ui": "file:../../dist/packages/firebase-ui"
 	},
 	"devDependencies": {
 		"@nativescript/android": "next",

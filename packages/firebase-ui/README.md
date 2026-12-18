@@ -91,12 +91,17 @@ export default {
 Using `GoogleProvider` or `FacebookProvider` after dropping its library throws with a message saying
 so. Android is unaffected — `firebase-ui-auth` ships every provider in one artifact.
 
+The `$NSFirebaseUIWithoutGoogleProvider` Podfile variable that 5.x needed is gone along with CocoaPods.
+
+<!-- Restore once @nativescript/google-signin 3.x is published.
+
 ### Using this alongside @nativescript/google-signin
 
 They coexist with no configuration. FirebaseUI 15.x holds GoogleSignIn at `7.x`, and
 `@nativescript/google-signin` 3.x accepts `7.1` through `10`, so Swift Package Manager settles both
-on one shared copy. The `$NSFirebaseUIWithoutGoogleProvider` Podfile variable that 5.x needed is
-gone along with CocoaPods.
+on one shared copy.
+
+-->
 
 ## Set up your app for Firebase
 
